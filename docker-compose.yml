@@ -1,0 +1,33 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: finance-frontend
+    ports:
+      - "5173:5173"
+    networks:
+      - finance-net
+
+  backend:
+    build: ./backend
+    container_name: finance-backend
+    ports:
+      - "5000:5000"
+    networks:
+      - finance-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: finance-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - finance-net
+
+networks:
+  finance-net:
+    driver: bridge
